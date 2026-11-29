@@ -14,28 +14,50 @@ def get_val(row, i):
 
 def SNR_plots():
 
-    tau = [1,2,3,4,5,6]
-    coincidences = [245, 460, 586, 646, 660, 658]
-    accidentals = [0.7233363, 1.4312394, 2.1582045, 2.865624, 3.615531, 4.31892]
-    SNR = [611.5, 459, 307.4210526, 178.4444444, 145.6666667, 116.5]
-    
-    ylabels = [r"$R_{T&B}$ (Hz)", "$R_{acc}$ (Hz)", "SNR"]
-    titles = ["Coincidence rates", "Accidental coincidences", "Signal-to-noise ratio"]
-    colors = ["tab:blue", "tab:orange", "tab:purple"]
-    
+    R_T = []
+    R_B = []
+    R_TB = []
+    tau = []
+    with open("SNR.csv", encoding="utf8") as csvfile:
+        for i, row in enumerate(csvfile):
+            if i != 0:
+                tau.append(get_val(row, 0))
+                R_TB.append(get_val(row, 1))
+                R_T.append(get_val(row, 2))
+                R_B.append(get_val(row, 3))
+    tau = np.array(tau)
+    R_TB = np.array(R_TB)
+    R_T = np.array(R_T)
+    R_B = np.array(R_B)
+    R_acc = tau * R_T * R_B * 1e-9
 
-    for i, list in enumerate([coincidences, accidentals, SNR]):
-        plt.figure()
-        #plt.plot(tau, list, "o", color=colors[i], ms=6)
-        #plt.plot(tau, list, "-", color=colors[i], lw=2)
-        err = np.sqrt(np.array(list))
-        plt.errorbar(tau, list, yerr=err, fmt="o", color=colors[i], capsize=6, elinewidth=2, ms=6)
-        plt.xlabel(r"Coincidence window $\tau$ (ns)",size=14)
-        plt.ylabel(ylabels[i],size=14)
-        plt.title(titles[i], size=14)
-        plt.grid(True)
-        plt.tight_layout()
+    SNR = (R_TB - R_acc) / R_acc
     
+    err_TB = np.sqrt(R_TB) 
+    err_acc = np.sqrt((R_T * np.sqrt(R_B))**2 + (R_B * np.sqrt(R_T))**2) * tau * 1e-9
+    err_SNR = np.sqrt( (err_TB/R_acc)**2 + (R_TB*err_acc/R_acc**2)**2 )
+
+    plt.figure()
+    plt.errorbar(tau, R_TB, yerr=err_TB, fmt="o", color="tab:blue", capsize=6, elinewidth=2, ms=6)
+    plt.xlabel(r"Coincidence window $\tau$ (ns)",size=14)
+    plt.ylabel(r"$R_{T&B}$ (Hz)",size=14)
+    plt.title("Coincidence rates", size=14)
+    plt.grid(True); plt.tight_layout()
+
+    plt.figure()
+    plt.errorbar(tau, R_acc, yerr=err_acc, fmt="o", color="tab:orange", capsize=6, elinewidth=2, ms=6)
+    plt.xlabel(r"Coincidence window $\tau$ (ns)",size=14)
+    plt.ylabel(r"$R_{acc}$ (Hz)",size=14)
+    plt.title("Accidental coincidences", size=14)
+    plt.grid(True); plt.tight_layout()
+    
+    plt.figure()
+    plt.errorbar(tau, SNR, yerr=err_SNR, fmt="o", color="tab:purple", capsize=6, elinewidth=2, ms=6)
+    plt.xlabel(r"Coincidence window $\tau$ (ns)",size=14)
+    plt.ylabel("SNR",size=14)
+    plt.title("Signal-to-noise ratio", size=14)
+    plt.grid(True); plt.tight_layout()
+
     plt.show()
 
 def coherence_plot():
@@ -255,11 +277,18 @@ def visibility():
     plt.legend([rf"|sinc| $\chi^2$/ndof={round(chi2,3)}", rf"$l_c={round(l_c,2)} \mu m$","Measured"], loc=1)
     plt.show()
 
+
+
+def test():
+    with open("SNR.csv") as f:
+        for row in f:
+            print(row)
     
 if __name__ == "__main__":
     #time_delay()
-    #SNR_plots()
-    coherence_plot()
+    SNR_plots()
+    #test()
+    #coherence_plot()
     #interference()
     #ryans_plots()
-    visibility()
+    #visibility()
