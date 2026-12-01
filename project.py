@@ -277,18 +277,12 @@ def visibility():
     plt.legend([rf"|sinc| $\chi^2$/ndof={round(chi2,3)}", rf"$l_c={round(l_c,2)} \mu m$","Measured"], loc=1)
     plt.show()
 
-
-
-def test():
-    with open("SNR.csv") as f:
-        for row in f:
-            print(row)
-    
 if __name__ == "__main__":
-    #time_delay()
-    SNR_plots()
-    #test()
-    #coherence_plot()
-    #interference()
-    #ryans_plots()
-    #visibility()
+    pass
+    # time_delay()
+    # SNR_plots()
+    # test()
+    # coherence_plot()
+    # interference()
+    # ryans_plots()
+    # visibility()
