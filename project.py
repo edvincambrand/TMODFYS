@@ -278,6 +278,17 @@ def visibility():
     plt.show()
 
 
+def g2():
+    plt.figure()
+    times = np.linspace(0, 10, 51)
+    g2 = np.zeros(51)
+    plt.plot(times, g2, "-", color="red", lw=2)
+    plt.plot(times, g2, "o", color="red", ms=4)
+    plt.xlabel("Capture duration (s)",size=12)
+    plt.ylabel(r"$g^{(2)}(0)$",size=12)
+    plt.title(r"Measuring $g^{(2)}(0)$",size=12)
+    plt.grid(True); plt.tight_layout()
+    plt.show()
 
 def test():
     with open("SNR.csv") as f:
@@ -286,9 +297,10 @@ def test():
     
 if __name__ == "__main__":
     #time_delay()
-    SNR_plots()
+    #SNR_plots()
     #test()
     #coherence_plot()
     #interference()
     #ryans_plots()
     #visibility()
+    g2()
