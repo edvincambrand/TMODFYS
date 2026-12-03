@@ -157,11 +157,13 @@ def ryans_plots():
     file_names = ["0_90_22.5_0.csv",
                   "0_90_22.5_22.5.csv",
                   "0_90_22.5_45.csv",
+                  "0_90_22.5_67.csv",
                   "0-90-22.5.csv",
                   "90-90-22.5.csv"]
     titles = [f"Interference. angle: {0}",
               f"Interference. angle: {22.5}",
               f"Interference. angle: {45}",
+              f"Interference. angle: {67.5}",
               f"Interference. 0 / 90",
               f"Interference. 90 / 90"]
     for i, file_name in enumerate(file_names):
@@ -178,14 +180,14 @@ def ryans_plots():
         #plt.plot(pos, coincidences, "r-", lw=2)
         plt.errorbar(pos, coincidences, yerr=err, color="red", fmt="o", ms=4, capsize=3)
         plt.grid(True)
-        plt.xlabel(r"Stage position ($\mu$m)", size=12)
-        plt.ylabel(r"Coincidence rate $R_{T&B}$ (Hz)",size=12)
-        plt.title(titles[i], size=12)
+        plt.xlabel(r"Stage position ($\mu$m)", size=15)
+        plt.ylabel(r"Coincidence rate $R_{T&B}$ (Hz)",size=15)
+        plt.title(titles[i], size=15)
         plt.tight_layout()
 
 
-        p0list=["X", [200, 2*np.pi/0.4, 0, 200], [200, 2*np.pi/0.4, 0, 200], "X", [400, 2*np.pi/0.4, 0, 280]]
-        if i in [1,2,4]:
+        p0list=["X", [200, 2*np.pi/0.4, 0, 200], [200, 2*np.pi/0.4, 0, 200], [200, 2*np.pi/0.4, 0, 200], "X", [400, 2*np.pi/0.4, 0, 280]]
+        if i in [1,2,3,5]:
             def sin(x, a, b, c, d):
                 return a*np.sin(b*x+c)+d
             p0 = p0list[i]
@@ -197,9 +199,9 @@ def ryans_plots():
             ndof = len(pos) - len(par)
             chi2 = np.sum(diff2/err**2) / ndof
             plt.plot(x, y, color="tab:blue", lw=2)
-            plt.legend([fr"Fitted. $\chi^2$/ndof={round(chi2,3)}", "Measured."], loc=1)
+            plt.legend([fr"Fitted. $\chi^2$/ndof={round(chi2,3)}", "Measured."], loc=1, fontsize=12)
         else:
-            plt.legend(["Measured."])
+            plt.legend(["Measured."], loc=1, fontsize=12)
     plt.show()
 
 def visibility():
@@ -301,6 +303,6 @@ if __name__ == "__main__":
     #test()
     #coherence_plot()
     #interference()
-    #ryans_plots()
+    ryans_plots()
     #visibility()
-    g2()
+    #g2()
